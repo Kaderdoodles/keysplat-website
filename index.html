@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101225">
+  <meta name="description" content="KeySplat turns every keypress into a sound you choose. Make your keyboard sound like you.">
+  <title>KeySplat — Make every keystroke sound like you</title>
+  <style>
+    :root{--bg:#0d1020;--panel:#171b32;--panel2:#202644;--ink:#f7f7ff;--muted:#b8bfdc;--blue:#5578ff;--cream:#f4e5c6;--line:#ffffff1b}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 78% 8%,#27336a 0,transparent 34%),radial-gradient(ellipse at 8% 42%,#29234d 0,transparent 35%),var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:5;background:#0d1020d9;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;font-weight:850;font-size:1.25rem;letter-spacing:-.04em}.brand img{width:46px;height:46px;object-fit:contain}
+    .navlinks{display:flex;align-items:center;gap:28px;color:var(--muted);font-size:.93rem}.navlinks a:hover{color:white}
+    .btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:14px;padding:13px 20px;font-weight:800;background:var(--blue);color:white;box-shadow:0 9px 28px #5578ff44;transition:transform .18s,filter .18s}.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}.btn.secondary{background:#ffffff12;border:1px solid var(--line);box-shadow:none}
+    .hero{padding:78px 0 70px;display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:center;min-height:590px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#d9dfff;background:#ffffff0d;border:1px solid var(--line);border-radius:99px;padding:7px 12px;font-size:.82rem;font-weight:700}.dot{width:8px;height:8px;background:#9fb0ff;border-radius:50%;box-shadow:0 0 14px #9fb0ff}
+    h1{font-size:clamp(3.1rem,6.5vw,5.5rem);line-height:.98;letter-spacing:-.075em;margin:22px 0}.gradient{background:linear-gradient(100deg,#fff 12%,#a9baff 55%,#f4dfb9);-webkit-background-clip:text;background-clip:text;color:transparent}.lead{font-size:1.15rem;color:var(--muted);max-width:570px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.fine{font-size:.82rem;color:#929bbd;margin-top:14px}
+    .visual{position:relative;display:grid;place-items:center;min-height:390px}.glow{position:absolute;width:80%;aspect-ratio:1;border-radius:50%;background:#4e68ff35;filter:blur(65px)}.logo-card{position:relative;width:min(100%,450px);aspect-ratio:1/ .82;border:1px solid #ffffff24;border-radius:34px;background:linear-gradient(145deg,#ffffff16,#ffffff05);box-shadow:0 30px 90px #0007;display:grid;place-items:center;overflow:hidden}.logo-card:before,.logo-card:after{content:"";position:absolute;border:1px solid #ffffff13;border-radius:50%;width:85%;aspect-ratio:1}.logo-card:after{width:65%}.logo-card img{width:84%;max-height:90%;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 22px 25px #0005)}
+    section{padding:78px 0}.section-head{text-align:center;max-width:680px;margin:0 auto 38px}.kicker{color:#aebcff;text-transform:uppercase;letter-spacing:.16em;font-size:.75rem;font-weight:850}.section-head h2{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.055em;line-height:1.08;margin:12px 0}.section-head p{color:var(--muted);margin:0}
+    .video-shell{max-width:900px;margin:auto;padding:10px;border:1px solid var(--line);border-radius:24px;background:#ffffff0b;box-shadow:0 25px 70px #0005}.video-shell video{display:block;width:100%;border-radius:16px;background:#080a12}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{background:linear-gradient(145deg,#ffffff0d,#ffffff05);border:1px solid var(--line);border-radius:22px;padding:25px}.feature .icon{width:46px;height:46px;border-radius:14px;background:#5878ff25;display:grid;place-items:center;font-size:1.35rem;margin-bottom:18px}.feature h3{margin:0 0 7px;font-size:1.15rem}.feature p{margin:0;color:var(--muted);font-size:.95rem}
+    .theme-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.theme{border:1px solid var(--line);background:#ffffff09;border-radius:18px;padding:17px}.swatches{height:85px;border-radius:12px;margin-bottom:13px;display:flex;align-items:center;justify-content:center;gap:7px}.swatches span{display:block;width:31px;height:31px;border-radius:9px;box-shadow:0 4px 10px #0003}.theme strong{font-size:.95rem}
+    .download{background:linear-gradient(130deg,#263875,#28234d 65%,#45344d);border:1px solid #ffffff24;border-radius:30px;padding:48px;text-align:center;position:relative;overflow:hidden}.download h2{font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.06em;margin:8px 0}.download p{color:#d3d8f1;max-width:580px;margin:0 auto 24px}.download .btn{background:var(--cream);color:#20223a;box-shadow:none}.status{font-size:.82rem;color:#e4e7f8;margin-top:13px}
+    footer{border-top:1px solid var(--line);padding:26px 0;color:#9da6c5;font-size:.85rem}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;align-items:center}
+    @media(max-width:760px){.navlinks{gap:13px}.navlinks a:not(.btn){display:none}.hero{grid-template-columns:1fr;padding:58px 0 30px;gap:12px;text-align:center}.lead{margin:auto}.actions{justify-content:center}.visual{min-height:290px}.logo-card{width:min(90%,370px)}section{padding:58px 0}.features{grid-template-columns:1fr}.theme-row{grid-template-columns:repeat(2,1fr)}.download{padding:34px 20px}}
+  </style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <a class="brand" href="#top"><img src="assets/keysplat-logo.webp" alt=""><span>KeySplat</span></a>
+  <div class="navlinks"><a href="#features">Features</a><a href="#themes">Themes</a><a href="#preview">Preview</a><a class="btn" href="#download">Get KeySplat</a></div>
+</nav></div></header>
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> Your keyboard, your sound</span>
+      <h1>Make every<br><span class="gradient">keypress pop.</span></h1>
+      <p class="lead">KeySplat gives your keyboard a personality. Choose the sounds you want to hear when you type, then give the whole experience a look you love with themes.</p>
+      <div class="actions"><a class="btn" href="#download">Get KeySplat <span aria-hidden="true">&nbsp;↗</span></a><a class="btn secondary" href="#preview">Watch the preview</a></div>
+      <p class="fine">Pick your sounds. Pick your style. Make it yours.</p>
+    </div>
+    <div class="visual"><div class="glow"></div><div class="logo-card"><img src="assets/keysplat-logo.webp" alt="KeySplat blue keycap splashing through a cream-colored splash"></div></div>
+  </div>
+
+  <section id="preview"><div class="wrap">
+    <div class="section-head"><span class="kicker">See it in action</span><h2>A little sound makes typing more fun.</h2><p>Take a look at the KeySplat promo.</p></div>
+    <div class="video-shell"><video controls playsinline preload="metadata" poster="assets/keysplat-logo.webp"><source src="assets/keysplat-promo.mp4" type="video/mp4">Your browser does not support the video tag.</video></div>
+  </div></section>
+
+  <section id="features"><div class="wrap">
+    <div class="section-head"><span class="kicker">The good stuff</span><h2>Make your keyboard feel like yours.</h2><p>Personalize the little details that make every keystroke satisfying.</p></div>
+    <div class="features">
+      <article class="feature"><div class="icon">⌨️</div><h3>Sounds you choose</h3><p>Choose the sounds you want to play when you press keys. Give your typing its own sound.</p></article>
+      <article class="feature"><div class="icon">🎨</div><h3>Themes to match</h3><p>Switch up the look with themes and find a style that feels right for your setup.</p></article>
+      <article class="feature"><div class="icon">✨</div><h3>Your personal setup</h3><p>Bring your sound choices and visual style together for a keyboard experience that feels like you.</p></article>
+    </div>
+  </div></section>
+
+  <section id="themes"><div class="wrap">
+    <div class="section-head"><span class="kicker">Find your vibe</span><h2>Different looks. Same satisfying clicks.</h2><p>A few theme-style inspirations for your KeySplat setup.</p></div>
+    <div class="theme-row">
+      <div class="theme"><div class="swatches" style="background:linear-gradient(135deg,#1b2342,#526ee9)"><span style="background:#aebcff"></span><span style="background:#526ee9"></span><span style="background:#171b32"></span></div><strong>Midnight Blue</strong></div>
+      <div class="theme"><div class="swatches" style="background:linear-gradient(135deg,#f6e9d1,#d5b98e)"><span style="background:#fff8e9"></span><span style="background:#d5b98e"></span><span style="background:#8d7357"></span></div><strong>Vanilla Cream</strong></div>
+      <div class="theme"><div class="swatches" style="background:linear-gradient(135deg,#243c36,#77a58b)"><span style="background:#c6e6d1"></span><span style="background:#77a58b"></span><span style="background:#243c36"></span></div><strong>Soft Sage</strong></div>
+      <div class="theme"><div class="swatches" style="background:linear-gradient(135deg,#492d55,#d78ab8)"><span style="background:#f7cce6"></span><span style="background:#d78ab8"></span><span style="background:#492d55"></span></div><strong>Dreamy Pink</strong></div>
+    </div>
+  </div></section>
+
+  <section id="download"><div class="wrap"><div class="download">
+    <span class="kicker">Ready when you are</span>
+    <h2>Give your keys a little character.</h2>
+    <p>KeySplat's download will be available here once the installer is ready. Check back soon!</p>
+    <!-- Replace the disabled placeholder below with your real installer URL when you publish a build. -->
+    <a class="btn" href="#" aria-disabled="true" onclick="event.preventDefault();document.getElementById('download-status').textContent='The KeySplat installer has not been added yet.';">Download KeySplat</a>
+    <div class="status" id="download-status">Installer coming soon · No download file has been added yet</div>
+  </div></div></section>
+</main>
+<footer><div class="wrap foot"><a class="brand" href="#top"><img src="assets/keysplat-logo.webp" alt=""><span>KeySplat</span></a><span>Make every keystroke sound like you.</span><span>© <span id="year"></span> KeySplat</span></div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body></html>
